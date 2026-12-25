@@ -10,8 +10,8 @@ Proof: `python dksf_check.py --only adder` now passes 1518/1518 checks.
 Lesson: Always size intermediate sums to `W+1` bits when you need a carry-out.
 
 ## Bug 2: Decoder inferred latch when enable is low
-Date: 2026-12-25    Block: decoder    Found by: lint
-Symptom: `always_comb` in `decoder.sv` only assigned `y` inside `if (en)`, leaving `y` unassigned when `en = 0`.
+Date: 2026-12-25    Block: decoder    Found by: checker / lint
+Symptom: `FAIL en=0 (after a=0): got y=00000001, expected 00000000` (plus latch warning on `y` in `always_comb`)
 Hypothesis: I expected `y` to default to zero automatically when `en` went low.
 Root cause: Without an `else` branch or default assignment, `always_comb` holds the previous value of `y` when `en == 0`, inferring a latch.
 Fix: Replaced the incomplete `always_comb` block with `assign y = en ? (8'd1 << a) : 8'd0;`.
