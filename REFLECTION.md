@@ -4,4 +4,4 @@
 2. One system-thinking moment (how my block affects others): Seeing my `adder` and `comparator` swapped into the Kalam SoC VP as shadow views showed how a single-bit bug in `alu_adder` or `br_cmp` would break every arithmetic and branch instruction in firmware.
 3. One Forge Code value I practised, with an example: "Test like lives depend on it" — in `tank_level.sv`, I made sure `pump_on` stays `0` whenever `sensor_ok` is `0` so a faulty sensor never runs the pump dry.
 4. One thing I'd do differently: Write the block spec and check boundary cases before touching RTL, and run `dksf_check.py` after every small edit instead of waiting until the end.
-5. Hours spent: live 3  lab 2  reading 2
+5. Hours spent: live 3  lab 3  reading 2
